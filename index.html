@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>待辦事項管理器</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <p class="eyebrow">日常整理</p>
+      <h1>待辦事項</h1>
+    </header>
+
+    <section class="composer" aria-label="新增待辦事項">
+      <form id="task-form" class="task-form" novalidate>
+        <label class="visually-hidden" for="task-input">待辦事項內容</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="160"
+          placeholder="例如：整理工作桌面"
+          autocomplete="off"
+          aria-describedby="form-error"
+          required
+        >
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">＋</span>
+          新增
+        </button>
+      </form>
+      <p id="form-error" class="form-error" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="task-section" aria-labelledby="list-heading">
+      <div class="list-heading-row">
+        <h2 id="list-heading">任務清單</h2>
+        <div class="task-counts" aria-live="polite" aria-atomic="true">
+          <span>總共 <strong id="total-count">0</strong></span>
+          <span class="count-divider" aria-hidden="true"></span>
+          <span>未完成 <strong id="remaining-count">0</strong></span>
+        </div>
+      </div>
+      <ul id="task-list" class="task-list" aria-label="待辦事項清單"></ul>
+    </section>
+  </main>
+</body>
+</html>
