@@ -139,6 +139,132 @@ h1 {
   font-size: 0.9rem;
 }
 
+.timer-panel {
+  margin-bottom: 36px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.timer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.timer-header .eyebrow {
+  margin-bottom: 4px;
+}
+
+.timer-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.timer-readout {
+  color: var(--accent);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.focus-task-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.focus-task-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.focus-task-select:focus-visible,
+.mode-button:focus-visible,
+.timer-button:focus-visible {
+  outline: 3px solid rgba(40, 102, 73, 0.3);
+  outline-offset: 2px;
+}
+
+.focus-task-select:disabled {
+  color: var(--muted);
+  background: #f3f5f1;
+}
+
+.timer-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.timer-modes,
+.timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.mode-button,
+.timer-button {
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: #f4f6f1;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.mode-button.is-selected {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: #b7cfbd;
+}
+
+.mode-button:disabled,
+.timer-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.timer-button.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.timer-button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.timer-button.reset:hover:not(:disabled) {
+  color: var(--danger);
+  background: #fbefed;
+}
+
+.timer-status {
+  min-height: 1.35em;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .list-heading-row {
   display: flex;
   min-height: 36px;
@@ -236,6 +362,12 @@ h1 {
   background: #fbefed;
 }
 
+.delete-button:disabled,
+.task-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 .delete-button svg {
   width: 18px;
   height: 18px;
@@ -277,6 +409,19 @@ h1 {
 
   .composer {
     margin-bottom: 34px;
+  }
+
+  .timer-panel {
+    padding: 16px;
+  }
+
+  .timer-controls-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .timer-actions {
+    width: 100%;
   }
 
   .task-form {

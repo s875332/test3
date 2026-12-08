@@ -36,6 +36,35 @@
       <p id="form-error" class="form-error" aria-live="polite" hidden></p>
     </section>
 
+    <section class="timer-panel" aria-labelledby="timer-heading">
+      <div class="timer-header">
+        <div>
+          <p class="eyebrow">專注時間</p>
+          <h2 id="timer-heading">番茄鐘</h2>
+        </div>
+        <div class="timer-readout" id="timer-readout" aria-live="off">25:00</div>
+      </div>
+
+      <label class="focus-task-label" for="focus-task">專注任務</label>
+      <select id="focus-task" class="focus-task-select">
+        <option value="">請選擇未完成任務</option>
+      </select>
+
+      <div class="timer-controls-row">
+        <div class="timer-modes" role="group" aria-label="計時模式">
+          <button class="mode-button is-selected" type="button" data-duration="1500000" aria-pressed="true">25 分鐘</button>
+          <button class="mode-button" type="button" data-duration="10000" aria-pressed="false">10 秒測試</button>
+        </div>
+        <div class="timer-actions">
+          <button id="timer-start" class="timer-button primary" type="button" disabled>開始</button>
+          <button id="timer-pause" class="timer-button" type="button" hidden>暫停</button>
+          <button id="timer-resume" class="timer-button primary" type="button" hidden>繼續</button>
+          <button id="timer-reset" class="timer-button reset" type="button" disabled>重設</button>
+        </div>
+      </div>
+      <p id="timer-status" class="timer-status" role="status" aria-live="polite">尚未開始</p>
+    </section>
+
     <section class="task-section" aria-labelledby="list-heading">
       <div class="list-heading-row">
         <h2 id="list-heading">任務清單</h2>
